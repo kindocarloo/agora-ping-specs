@@ -2,7 +2,7 @@
 
 **Purpose:** Dependency selection policy, confirmed platform stack and external services, upgrade traps, and deliberate rejections.
 
-**Confidence note:** verified against updated `agora-ping-specs/business-logic-v1.0.md` on 2026-11-22. **Zero package manifests (`package.json`, `build.gradle*`, etc.) exist in any repo yet**, so this records confirmed stack/service choices from `business-logic-v1.0.md` and dependency policy. Populate exact versions and library upgrade traps when repos are scaffolded. The code wins (see 16 #7).
+**Confidence note:** verified against updated `agora-ping-specs/analysis/business-logic-v1.0.md` on 2026-11-22. **Zero package manifests (`package.json`, `build.gradle*`, etc.) exist in any repo yet**, so this records confirmed stack/service choices from `business-logic-v1.0.md` and dependency policy. Populate exact versions and library upgrade traps when repos are scaffolded. The code wins (see 16 #7).
 
 ---
 

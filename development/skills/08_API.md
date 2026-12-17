@@ -2,7 +2,7 @@
 
 **Purpose:** HTTP/API contract conventions, response envelope, planned capability surface with auth/RBAC requirements, validators, and versioning rules for `agora-ping-api`.
 
-**Confidence note:** verified against approved `agora-ping-specs/business-logic-v1.1.md` on 2026-11-22. **No server code or HTTP routes exist in `agora-ping-api` yet.** Confirmed runtime (`TypeScript`), capability surface, and thresholds below are verified from `business-logic-v1.1.md` and `git-guidelines.md`. The code wins (see 16 #7).
+**Confidence note:** verified against approved `agora-ping-specs/analysis/business-logic-v1.1.md` on 2026-11-22. **No server code or HTTP routes exist in `agora-ping-api` yet.** Confirmed runtime (`TypeScript`), capability surface, and thresholds below are verified from `business-logic-v1.1.md` and `git-guidelines.md`. The code wins (see 16 #7).
 
 ---
 

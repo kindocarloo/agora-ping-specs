@@ -11,7 +11,7 @@
 
 - **Company/Startup/Team Name:** `<Team Name>` *(confirm before external launch)*
 - **Project Code Name:** `agora-ping`
-- **Project Short Code:** `AP` (tag prefixes: `WAP`, `BAP`, `AAP`, `SAP` in [git-guidelines.md](git-guidelines.md))
+- **Project Short Code:** `AP` (tag prefixes: `WAP`, `BAP`, `AAP`, `SAP` in [git-guidelines.md](../development/git-guidelines.md))
 - **Short Description:** Offline-first sequential Android field wizard with QR specimen labeling for standardized root crop trait characterization, paired with a privacy-first Web/Android community data-sharing platform.
 - **Long Description:** Field characterization of root crops (Cassava, Sweet Potato, Taro, Yam) relies on standardized morphological and agronomic descriptor guides, yet manual paper recording forces researchers to spend hours transcribing paper tags and encoding categorical traits before statistical analysis. **agora-ping** solves this with a **single-player-first, offline sequential Android wizard** that guides enumerators crop-by-crop and plant-part-by-plant-part using versioned official descriptor choices, generates **offline QR specimen labels** to link field plants to harvest/lab measurements, and exports analysis-ready, numerically encoded per-crop tables for R, Weka, and STAR—paired with an **opt-in online community platform** where anonymized, zone-generalized crop samples help researchers and growers compare cultivar performance across local zones.
 

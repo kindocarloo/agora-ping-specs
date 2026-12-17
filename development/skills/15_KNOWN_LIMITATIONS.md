@@ -2,7 +2,7 @@
 
 **Purpose:** Honest inventory of drift, remaining spec gaps, architectural constraints, security weaknesses, and redesign candidates — ordered by how likely they are to surprise an engineer today.
 
-**Confidence note:** verified against approved `agora-ping-specs/business-logic-v1.1.md`, customized `agora-ping-specs/git-guidelines.md` (`AP`), and pushed `main` branches across all 4 repos on 2026-11-22. Every item below was directly verified on disk. The code wins (see 16 #7).
+**Confidence note:** verified against approved `agora-ping-specs/analysis/business-logic-v1.1.md`, customized `agora-ping-specs/development/git-guidelines.md` (`AP`), and pushed `main` branches across all 4 repos on 2026-11-22. Every item below was directly verified on disk. The code wins (see 16 #7).
 
 ---
 
@@ -17,7 +17,7 @@
 - **Why it surprises:** No build or test commands exist to run until scaffolding lands (see 11).
 
 ### #4 Five Byte-Identical Placeholder `AGENTS.md` Files (Drift / Maintenance Risk — Verified)
-- **What:** Root `AGENTS.md` and all four sub-repo `AGENTS.md` files still contain the exact same 9-line template pointing to sibling globs (`*-specs/skills/*.md`, etc.).
+- **What:** Root `AGENTS.md` and all four sub-repo `AGENTS.md` files still contain the exact same 9-line template pointing to sibling globs (`*-specs/development/skills/*.md`, etc.).
 - **Why it surprises:** Opening a single sub-repo standalone breaks sibling globs (see 04 #2, 05 #3), and each repo lacks Kotlin/Next.js/TypeScript-API/Supabase build and test instructions.
 
 ### #6 No Automated Enforcement of Git, Privacy, or Security Rules (Security / Governance Weakness — Verified)
@@ -39,7 +39,7 @@
 
 ## Retired
 
-### #1 Template Drift & Naming Conflict in `agora-ping-specs/git-guidelines.md`
+### #1 Template Drift & Naming Conflict in `agora-ping-specs/development/git-guidelines.md`
 - **Superseded (2026-11-22):** Resolved upon promotion of `business-logic-v1.1.md`. `git-guidelines.md` now uses `agora-ping`, short code `AP`, prefixes `WAP`/`BAP`/`AAP`/`SAP`, standardized `agora-ping-android:` scopes, domain feature scopes, and clean release-tag tables with stale 2026 template dates removed (see 04 #1, 06 #1). Kept here so nobody reintroduces `code-name-app` or `CN` placeholders.
 
 ### #5 Missing Environmental Scan (`agora-ping-specs/planning/sense-making.csv`)

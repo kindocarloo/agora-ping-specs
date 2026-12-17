@@ -2,7 +2,7 @@
 
 **Purpose:** Read this first. Explains the ecosystem's four-repository layout, ownership boundaries, end-to-end data flows, architectural decisions, and ranked technical debt.
 
-**Confidence note:** verified against approved `agora-ping-specs/business-logic-v1.1.md`, customized `agora-ping-specs/git-guidelines.md` (`AP` / `WAP`/`BAP`/`AAP`/`SAP`), and pushed `main` branches (`api` `6578b62`, `web` `c7121f4`, `android` `c0b6e4b`, `specs` `dc3507f`) on 2026-11-22. No application code exists yet; stack and product flows are verified from `business-logic-v1.1.md`. The code wins (see 16 #7).
+**Confidence note:** verified against approved `agora-ping-specs/analysis/business-logic-v1.1.md`, customized `agora-ping-specs/development/git-guidelines.md` (`AP` / `WAP`/`BAP`/`AAP`/`SAP`), and pushed `main` branches (`api` `6578b62`, `web` `c7121f4`, `android` `c0b6e4b`, `specs` `dc3507f`) on 2026-11-22. No application code exists yet; stack and product flows are verified from `business-logic-v1.1.md`. The code wins (see 16 #7).
 
 ---
 
@@ -16,7 +16,7 @@
 
 | Repository | Remote (`origin`) | Planned Stack | Owns | Must NOT Own | Confidence |
 |---|---|---|---|---|---|
-| `agora-ping-specs` | `git@github.com:kindocarloo/agora-ping-specs.git` | Markdown / CSV | Business logic specs, research/sense-making, git/release guidelines, engineering skills (`skills/`), cross-repo contracts/schemas | Runtime application code or secrets | Verified |
+| `agora-ping-specs` | `git@github.com:kindocarloo/agora-ping-specs.git` | Markdown / CSV | Business logic specs, research/sense-making, git/release guidelines, engineering skills (`development/skills/`), cross-repo contracts/schemas | Runtime application code or secrets | Verified |
 | `agora-ping-api` | `git@github.com:kindocarloo/agora-ping-api.git` | TypeScript (Node/Edge API) + Supabase | HTTP API, Google Sign-In verification, RBAC (`A`–`E`), versioned descriptor deck delivery/validation, `sample_uuid` / `*_uuid` + `revision` idempotent sync ingestion, plot-coordinate-to-zone generalization, guideline-hit threshold engine (`3` flags / `3` hits), aggregation-gated summaries (`k >= 5`) | Client UI code, cross-repo governance docs | Verified in `business-logic-v1.1.md` (code TBD) |
 | `agora-ping-web` | `git@github.com:kindocarloo/agora-ping-web.git` | Next.js | Zone-pinned community sample explorer (crop type, trait profile, coarse zone), moderation UI, regulatory & aggregated trait portal (privacy disclosures, consent controls, retention limits) | Direct DB access bypassing API privacy/aggregation rules, public reputation score UI | Verified in `business-logic-v1.0.md` (code TBD) |
 | `agora-ping-android` | `git@github.com:kindocarloo/agora-ping-android.git` | Kotlin (offline-first) | Offline Official Guide Descriptor Engine cache, sequential one-by-one trait wizard, offline QR specimen label generator (PNG/PDF via native share/print sheet) & scanner, continuous multi-specimen loop (`sample_uuid`), numeric research-code auto-encoding, per-crop CSV/JSON export (R, Weka, STAR), local sync queue, mobile explorer | Server secrets, tracking enumerator movement paths, mandatory internet for logging, PII/GPS inside QR tags | Verified in `business-logic-v1.0.md` (code TBD) |
@@ -32,7 +32,7 @@
 3. **Automated Statistical Encoding & Local Export (Zero Internet):** `agora-ping-android` maps each trait selection to its official numeric research code and exports clean, **per-crop** CSV/JSON tables ready for immediate import into R, Weka, or STAR.
 4. **Offline-to-Online Sample Sync (`Android` → `API` → `Supabase`):** With explicit opt-in consent and Google Sign-In, queued specimens sync idempotently via `*_uuid` (`sample_uuid`) keys → `agora-ping-api` validates against the deck version, generalizes exact plot coordinates to coarse zone polygons, discards enumerator movement paths, and writes anonymized samples to Supabase.
 5. **Zone Explorer, Guideline-Hit Moderation & Regulatory Portal (`Web` & `Android` ↔ `API`):** Users filter community samples by crop type, trait profile, and coarse geographic zone. Peer flags on misclassified specimens trigger the automated threshold rule engine to hide entries and log private guideline hits (never public reputation scores) for `C. Community Reviewer / Moderator`. The Web portal hosts privacy disclosures, consent controls, retention limits, and threshold-gated regional trait averages.
-6. **Specification → Implementation Flow:** Requirements in `agora-ping-specs/business-logic-v1.0.md` drive `agora-ping-specs/sense-making.md` (`planning/sense-making.csv`) and lockstep implementation across `api`, `web`, and `android` (see 04 #3, #5, #6).
+6. **Specification → Implementation Flow:** Requirements in `agora-ping-specs/analysis/business-logic-v1.0.md` drive `agora-ping-specs/sense-making.md` (`planning/sense-making.csv`) and lockstep implementation across `api`, `web`, and `android` (see 04 #3, #5, #6).
 
 ---
 

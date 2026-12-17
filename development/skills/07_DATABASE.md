@@ -2,13 +2,13 @@
 
 **Purpose:** Data modeling rules, `*_uuid` identity strategy, privacy invariants, migration policy, and dangerous database operations for Supabase and Android offline storage.
 
-**Confidence note:** verified against `agora-ping-specs/db-schema/v1.0.0.sql`, forward migration `agora-ping-specs/db-schema/v1.0.1.sql`, `agora-ping-specs/db-design-choices.md`, and `agora-ping-specs/business-logic-v1.1.md` on 2026-11-22. Static SQL/trigger verification completed; live PostgreSQL test execution is pending because `psql`/`postgres`/`docker`/`supabase` are not installed locally (reproducible suite saved in `db-schema/tests/v1.0.1.test.sql`). The code wins (see 16 #7).
+**Confidence note:** verified against `agora-ping-specs/design/db-schema/v1.0.0.sql`, forward migration `agora-ping-specs/design/db-schema/v1.0.1.sql`, `agora-ping-specs/design/db-design-choices.md`, and `agora-ping-specs/analysis/business-logic-v1.1.md` on 2026-11-22. Static SQL/trigger verification completed; live PostgreSQL test execution is pending because `psql`/`postgres`/`docker`/`supabase` are not installed locally (reproducible suite saved in `design/db-schema/tests/v1.0.1.test.sql`). The code wins (see 16 #7).
 
 ---
 
 ## Current Status
 
-- **Backend database platform:** **Supabase PostgreSQL** — applied baseline `agora-ping-specs/db-schema/v1.0.0.sql` + hardening forward migration `agora-ping-specs/db-schema/v1.0.1.sql` (14 tables, 12 enums, 9 column-safe public views, published-deck/sync/moderation/retention triggers, base-table grant lockdown, bounded staging cleanup RPC, and MVP seed rows).
+- **Backend database platform:** **Supabase PostgreSQL** — applied baseline `agora-ping-specs/design/db-schema/v1.0.0.sql` + hardening forward migration `agora-ping-specs/design/db-schema/v1.0.1.sql` (14 tables, 12 enums, 9 column-safe public views, published-deck/sync/moderation/retention triggers, base-table grant lockdown, bounded staging cleanup RPC, and MVP seed rows).
 - **Offline client storage (`agora-ping-android`):** Local SQLite (same table/column names minus server `id` plus client-only `synchronized_at`, per `db-design-choices.md` §1, §6); Kotlin schema TBD.
 - **Schema file versioning (`db-design-choices.md` §9):**
   - Forward migrations (dev/AI adds/alters tables): bump patch (`v1.0.0` → `v1.0.1` → `v1.0.2`); never edit an applied baseline.
@@ -16,7 +16,7 @@
 
 ---
 
-## Table & View Map (`db-schema/v1.0.0.sql` + `v1.0.1.sql`)
+## Table & View Map (`design/db-schema/v1.0.0.sql` + `v1.0.1.sql`)
 
 Every table carries server-only `id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY` (for indexing/arrival order only, never synced), global `uuid uuid NOT NULL UNIQUE`, attribution (`created_by`, `created_at`, `updated_at`), and soft-delete `archived_at`. Offline-synced tables use indexed `*_uuid` columns with **no declared `REFERENCES`** so out-of-order sync batches never fail (`db-design-choices.md` §3). Direct base-table privileges are revoked from `PUBLIC`/`anon`/`authenticated`; public PostgREST reads go exclusively through the `v_public_*` / `v_explorer_*` / `v_regional_trait_summary` views (`security_invoker = false`).
 

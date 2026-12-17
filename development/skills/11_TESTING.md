@@ -2,7 +2,7 @@
 
 **Purpose:** Honest view of current test coverage, how each maturity stage gains confidence, what must be tested, and the failure dimensions most likely to break.
 
-**Confidence note:** verified against pre-initial-commit workspace (unborn `HEAD` on `main` across all 4 repos) on 2026-11-21. **Current automated test coverage is 0% across all four repositories because no application code or test harnesses exist yet.** Stage gates below are verified from `agora-ping-specs/git-guidelines.md`. The code wins (see 16 #7).
+**Confidence note:** verified against pre-initial-commit workspace (unborn `HEAD` on `main` across all 4 repos) on 2026-11-21. **Current automated test coverage is 0% across all four repositories because no application code or test harnesses exist yet.** Stage gates below are verified from `agora-ping-specs/development/git-guidelines.md`. The code wins (see 16 #7).
 
 ---
 
@@ -19,7 +19,7 @@
 
 ## How the Team Gains Confidence (Verified Stage Gates)
 
-From `agora-ping-specs/git-guidelines.md` lines 327–340 and 479–482, testing is separated by branch and owner:
+From `agora-ping-specs/development/git-guidelines.md` lines 327–340 and 479–482, testing is separated by branch and owner:
 
 | Stage | Branch | Responsible Group | Gate Purpose |
 |---|---|---|---|

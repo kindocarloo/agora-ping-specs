@@ -2,7 +2,7 @@
 
 **Purpose:** Coding conventions, comment philosophy, anti-patterns, and the mandatory Git commit message standard.
 
-**Confidence note:** verified against pre-initial-commit workspace (unborn `HEAD` on `main` across all 4 repos) on 2026-11-21. Commit conventions are verified from `agora-ping-specs/git-guidelines.md`; language-specific linters/formatters do not exist yet because no tech stack has been initialized. The code wins (see 16 #7).
+**Confidence note:** verified against pre-initial-commit workspace (unborn `HEAD` on `main` across all 4 repos) on 2026-11-21. Commit conventions are verified from `agora-ping-specs/development/git-guidelines.md`; language-specific linters/formatters do not exist yet because no tech stack has been initialized. The code wins (see 16 #7).
 
 ---
 
@@ -37,7 +37,7 @@ Once `agora-ping-api`, `agora-ping-web`, and `agora-ping-android` are scaffolded
 
 ---
 
-## Commit Conventions (Verified from `agora-ping-specs/git-guidelines.md`)
+## Commit Conventions (Verified from `agora-ping-specs/development/git-guidelines.md`)
 
 Every commit across all four repositories **must** follow:
 

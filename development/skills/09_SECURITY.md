@@ -2,7 +2,7 @@
 
 **Purpose:** Threat model, authentication, authorization layers, mandatory privacy & non-monetary controls, secrets handling, and security checklist for changes.
 
-**Confidence note:** verified against updated `agora-ping-specs/business-logic-v1.0.md` on 2026-11-22. No runtime security controls exist yet; requirements below are verified from `business-logic-v1.0.md` and `handoff.md`. The code wins (see 16 #7).
+**Confidence note:** verified against updated `agora-ping-specs/analysis/business-logic-v1.0.md` on 2026-11-22. No runtime security controls exist yet; requirements below are verified from `business-logic-v1.0.md` and `handoff.md`. The code wins (see 16 #7).
 
 ---
 
@@ -47,7 +47,7 @@
 
 ## Secrets Handling
 
-- **Never commit secrets** to any of the four repos or include values in `skills/` (`handoff.md` line 29). Name environment variables only.
+- **Never commit secrets** to any of the four repos or include values in `development/skills/` (`handoff.md` line 29). Name environment variables only.
 - **Anticipated secret boundaries (env var names TBD on scaffold):** Supabase service-role key (server-only in `agora-ping-api`, never shipped in `agora-ping-web` or `agora-ping-android`), Google OAuth client secrets, Android release signing keystore.
 
 ---

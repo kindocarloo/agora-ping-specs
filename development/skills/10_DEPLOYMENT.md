@@ -2,7 +2,7 @@
 
 **Purpose:** Maturity-based branch promotion flow, release tagging rules, cross-component release order, and release checklist.
 
-**Confidence note:** verified against approved `agora-ping-specs/business-logic-v1.1.md` and customized `agora-ping-specs/git-guidelines.md` (`AP` / `WAP`, `BAP`, `AAP`, `SAP`) on 2026-11-22. Branching and tagging governance is verified from `git-guidelines.md` (Part 2); hosting/CI/CD pipelines do not exist yet. The code wins (see 16 #7).
+**Confidence note:** verified against approved `agora-ping-specs/analysis/business-logic-v1.1.md` and customized `agora-ping-specs/development/git-guidelines.md` (`AP` / `WAP`, `BAP`, `AAP`, `SAP`) on 2026-11-22. Branching and tagging governance is verified from `git-guidelines.md` (Part 2); hosting/CI/CD pipelines do not exist yet. The code wins (see 16 #7).
 
 ---
 
@@ -63,7 +63,7 @@ Format: `<prefix>.0X.Y.00Z[a|b|rc][N]` (exact zero-padding; never collapse `01.0
    - These are **Git tags**, not GitHub Releases (`git-guidelines.md` line 442).
    - Suffixes do not increment `0X`, `Y`, or `00Z`.
 7. **No AI attribution:** Tags and releases must never be authored by an AI agent (`git-guidelines.md` line 257).
-8. **Update the registry in lockstep:** Record every new tag in `agora-ping-specs/git-guidelines.md` (Lockstep Set #4, `04 #4`).
+8. **Update the registry in lockstep:** Record every new tag in `agora-ping-specs/development/git-guidelines.md` (Lockstep Set #4, `04 #4`).
 
 ---
 
@@ -80,5 +80,5 @@ Format: `<prefix>.0X.Y.00Z[a|b|rc][N]` (exact zero-padding; never collapse `01.0
 3. Confirm it is **Friday ≥ 17:00 local time** if cutting a weekly tag for the current ISO week.
 4. Confirm human git identity (`git config user.name` / `user.email`) — no AI agent attribution.
 5. Create the annotated tag on `release` pointing to the exact week-end / candidate commit.
-6. Update the product's Release Tags table and `Next release:` line in `agora-ping-specs/git-guidelines.md` (see 04 #4).
+6. Update the product's Release Tags table and `Next release:` line in `agora-ping-specs/development/git-guidelines.md` (see 04 #4).
 7. For `rc` production deploys, verify written approval from the designated final approver and deploy that exact candidate artifact.

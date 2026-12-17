@@ -34,15 +34,15 @@
 - **Fix:** Complete Lockstep Set #1 (`04 #1`) first, then make the initial commit and push (`git -C <repo> push -u origin main`).
 
 ### #3 Agent skips skills or `git-guidelines.md`
-- **Most likely cause (verified):** Opening a single sub-repo (e.g., `agora-ping-api/`) as the IDE workspace root instead of `agora-ping-ecosystem/`. All 5 `AGENTS.md` files use relative globs (`*-specs/skills/*.md`) that only resolve from the parent workspace root (see 04 #2).
-- **Secondary cause (historical — resolved 2026-11-21):** `agora-ping-specs/skills/` did not exist before bootstrap.
-- **Diagnostic shortcut:** Confirm your workspace root contains all 4 `agora-ping-*` sibling directories and `agora-ping-specs/skills/00_INDEX.md`.
+- **Most likely cause (verified):** Opening a single sub-repo (e.g., `agora-ping-api/`) as the IDE workspace root instead of `agora-ping-ecosystem/`. All 5 `AGENTS.md` files use relative globs (`*-specs/development/skills/*.md`) that only resolve from the parent workspace root (see 04 #2).
+- **Secondary cause (historical — resolved 2026-11-21):** `agora-ping-specs/development/skills/` did not exist before bootstrap.
+- **Diagnostic shortcut:** Confirm your workspace root contains all 4 `agora-ping-*` sibling directories and `agora-ping-specs/development/skills/00_INDEX.md`.
 
 ### #4 `sense-making.md` produces off-topic or placeholder research
-- **Most likely cause (verified):** `agora-ping-specs/business-logic-v1.0.md` still contains template placeholders (`<Platform>`, `<Tech Stack>`, `<Code Name>`, requirements 2–7 as `...`; see 15 #2).
+- **Most likely cause (verified):** `agora-ping-specs/analysis/business-logic-v1.0.md` still contains template placeholders (`<Platform>`, `<Tech Stack>`, `<Code Name>`, requirements 2–7 as `...`; see 15 #2).
 - **Diagnostic shortcut:** Search for unfilled placeholders before running `sense-making.md`:
   ```powershell
-  Select-String -Path "agora-ping-specs/business-logic-v1.0.md" -Pattern "<|xxx|\.\.\."
+  Select-String -Path "agora-ping-specs/analysis/business-logic-v1.0.md" -Pattern "<|xxx|\.\.\."
   ```
 
 ---

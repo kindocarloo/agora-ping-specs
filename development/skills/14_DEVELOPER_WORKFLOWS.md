@@ -9,7 +9,7 @@
 ## Workspace Setup
 
 1. Open the parent folder `agora-ping-ecosystem/` as your IDE workspace root — **not** an individual sub-repo.
-   - *Miss →* Relative globs in `AGENTS.md` (`*-specs/skills/*.md`, `*-specs/git-guidelines.md`) fail to resolve (see 04 #2, 05 #3).
+   - *Miss →* Relative globs in `AGENTS.md` (`*-specs/development/skills/*.md`, `*-specs/development/git-guidelines.md`) fail to resolve (see 04 #2, 05 #3).
 2. Verify all four sibling repos exist and point to the expected remotes:
    ```powershell
    foreach ($d in "agora-ping-api","agora-ping-web","agora-ping-android","agora-ping-specs") {
@@ -29,9 +29,9 @@
 
 Guards against: **Lockstep Set #1 (`04 #1`)**, **Failure Story #1 (`06 #1`)**, and **Limitations #1–#2 (`15 #1`, `15 #2`)**.
 
-1. Finalize `agora-ping-specs/business-logic-v1.0.md`:
+1. Finalize `agora-ping-specs/analysis/business-logic-v1.0.md`:
    - Fill `<Platform>`, `<App/Software Type>`, `<Tech Stack>`, `<Userbase>`, `<Team Name>`, `<Code Name>`, `<short-code>`, descriptions, `C. Moderator` and `D. Contributor` roles, System Requirements 2–7, and the `MVP Features and Access` table.
-2. Customize `agora-ping-specs/git-guidelines.md` in lockstep (`04 #1`):
+2. Customize `agora-ping-specs/development/git-guidelines.md` in lockstep (`04 #1`):
    - Replace every `code-name`, `Code Name`, `CN`, `WCN`, `BCN`, `ACN`, `SCN`, and `<featureN>` placeholder with the finalized values.
    - Resolve `code-name-app` vs `agora-ping-android` consistently across all scope tables and examples (see 06 #1).
    - Remove stale template dates (`2026-07-04`, `2026-10-05`, `2026-10-09`, `ISO 2026-W41`) from the Release Tags section.
@@ -41,7 +41,7 @@ Guards against: **Lockstep Set #1 (`04 #1`)**, **Failure Story #1 (`06 #1`)**, a
    ```
    - *Miss →* Placeholder names leak into your first permanent commits and release tags.
 4. Make the initial commit in each repo on `main` using the finalized commit format (`03_CODE_STYLE.md`) and push `origin main`.
-5. Refresh `agora-ping-specs/skills/` confidence notes with the real commit hashes and log the update in `00_INDEX.md`.
+5. Refresh `agora-ping-specs/development/skills/` confidence notes with the real commit hashes and log the update in `00_INDEX.md`.
 
 *When done, add what surprised you to `INBOX.md`.*
 
@@ -68,7 +68,7 @@ Guards against: **Commit standard (`03_CODE_STYLE.md`)** and **AI-author violati
 
 Guards against: **Lockstep Set #5 (`04 #5`)**, **Symptom #4 (`05 #4`)**, and **Limitation #5 (`15 #5`)**.
 
-1. Verify `agora-ping-specs/business-logic-v1.0.md` (or the latest versioned `business-logic-v*.md`) has no remaining `<...>` placeholders (see 05 #4).
+1. Verify `agora-ping-specs/analysis/business-logic-v1.0.md` (or the latest versioned `business-logic-v*.md`) has no remaining `<...>` placeholders (see 05 #4).
    - *Miss →* Research sources won't match the real domain or solution.
 2. Follow `agora-ping-specs/sense-making.md` strictly:
    - Verify every source against the publisher's page or database; drop unverifiable sources.
@@ -88,14 +88,14 @@ Guards against: **Lockstep Set #4 (`04 #4`)** and **Branching/Tagging rules (`10
    - *Miss →* Untested code enters independent testing (`git-guidelines.md` line 309).
 2. Confirm the current week cutoff: do **not** tag an ongoing ISO-8601 week before **Friday 5:00 PM local time** (`git-guidelines.md` line 500).
 3. On `release`, create an **annotated** tag (`git tag -a <tag> -m "..."`) on the week's last commit, using a human identity and never moving an existing tag.
-4. Update the repo's Release Tags table and `Next release:` line in `agora-ping-specs/git-guidelines.md` (`04 #4`).
+4. Update the repo's Release Tags table and `Next release:` line in `agora-ping-specs/development/git-guidelines.md` (`04 #4`).
    - *Miss →* Next release engineer misnumbers `00Z`.
 
 *When done, add what surprised you to `INBOX.md`.*
 
 ---
 
-## Recipe 5: Refresh `agora-ping-specs/skills/`
+## Recipe 5: Refresh `agora-ping-specs/development/skills/`
 
 Guards against: **Stale skills (`handoff.md` lines 71–92)**.
 

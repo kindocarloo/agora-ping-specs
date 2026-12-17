@@ -8,7 +8,7 @@
 
 ## Current Status
 
-- **Hard limits / SLAs:** None defined in `agora-ping-specs/business-logic-v1.0.md` yet.
+- **Hard limits / SLAs:** None defined in `agora-ping-specs/analysis/business-logic-v1.0.md` yet.
 - **Hot paths:** None (0 runtime endpoints or UI screens).
 - **Deliberate inefficiencies to leave alone:** None yet.
 - **Profiling commands:** None yet.

@@ -333,9 +333,9 @@ ALTER TABLE note ADD COLUMN workspace_uuid TEXT;
 CREATE INDEX IF NOT EXISTS idx_note_workspace ON note (workspace_uuid);
 ```
 
-### Schema file versioning (`*-specs/db-schema/vX.Y.Z.sql`)
+### Schema file versioning (`*-specs/design/db-schema/vX.Y.Z.sql`)
 
-All SQL schema baselines, forward migrations, and full Supabase snapshots live in `*-specs/db-schema/` using `v<major>.<minor>.<patch>.sql`:
+All SQL schema baselines, forward migrations, and full Supabase snapshots live in `*-specs/design/db-schema/` using `v<major>.<minor>.<patch>.sql`:
 
 - **Forward migrations bump the patch version (`v1.0.0` → `v1.0.1` → `v1.0.2`, …):** Written by a developer or AI agent whenever adding or altering tables, columns, indexes, views, or triggers. Each script is idempotent and applied incrementally on top of the current schema.
 - **Full SQL snapshots bump the minor version (`v1.0.0` → `v1.1.0` → `v1.2.0`, …):** Exported directly from Supabase to local to capture the complete live schema state for reading and fresh-environment setup (resets patch to `0`).
