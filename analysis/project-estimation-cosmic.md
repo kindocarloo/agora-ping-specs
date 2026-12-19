@@ -1,7 +1,7 @@
 # Project Estimation (COSMIC)
 
 TITLE: Development of an Android and Web-based Offline-First Root Crop Trait Characterization and Community Data-Sharing Platform using Kotlin, Next.js, TypeScript, and Supabase for Root Crop Researchers and Agricultural Communities
-TEAM: <Team Name>
+TEAM: Apokbits
 
 ## Estimate
 

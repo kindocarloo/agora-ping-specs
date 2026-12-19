@@ -9,7 +9,7 @@
 
 ## 1. Project Details
 
-- **Company/Startup/Team Name:** `<Team Name>` *(confirm before external launch)*
+- **Company/Startup/Team Name:** `Apokbits` *(3-member student project team: Project Manager, Lead Developer, Test Lead)*
 - **Project Code Name:** `agora-ping`
 - **Project Short Code:** `AP` (tag prefixes: `WAP`, `BAP`, `AAP`, `SAP` in [git-guidelines.md](../development/git-guidelines.md))
 - **Short Description:** Offline-first sequential Android field wizard with QR specimen labeling for standardized root crop trait characterization, paired with a privacy-first Web/Android community data-sharing platform.
