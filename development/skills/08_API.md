@@ -24,6 +24,7 @@
 | **Zone-Pinned Sample Explorer** | Web, Android | `A,B,C,D,E` | Read via `v_explorer_sample` / `v_explorer_sample_trait` (verified, non-expired, opted-in, visible/restored only); filter by crop code/type, trait profile, deck version, and coarse zone; support read-only QR lookup by `sample_uuid` when online. |
 | **Community-Guideline Hit Moderation** | Web, Android (flag) / Web (review) | Flag: `A,B,C,D`; Review/Override: `A,B,C` | Stamp `flagged_by` / `reviewed_by` server-side; DB enforces max `1` flag/user/`sample_uuid`, blocks self-flagging, auto-hides at `3` distinct flags, creates private `guideline_hit`, and sets `publishing_hold_until` at `3` confirmed hits; **never return public user reputation scores or `flag_count`**. |
 | **Regulatory & Aggregated Trait Portal** | Web | `A,B,C,D,E` (admin config: `A,B`) | Serve disclosures via `v_public_privacy_disclosure` (`effective_at <= now()`); expose consent withdrawal endpoints; serve summaries via `v_regional_trait_summary` (grouped by immutable deck/descriptor/unit with per-trait `k >= 5`); schedule periodic `cleanup_expired_staging()` execution via `service_role`. |
+| **Institutional Workspaces & Subscriptions** | Web | Manage: `A,B` | Administer `institutional_workspace` (organization profile, partner station onboarding setup) and `workspace_subscription` (`pilot`/`regional`/`national`/`custom` status & renewal) via `service_role` (`v1.0.2.sql`); never expose to `anon`/`authenticated` PostgREST roles. |
 
 ---
 

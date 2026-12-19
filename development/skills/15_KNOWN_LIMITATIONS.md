@@ -2,15 +2,11 @@
 
 **Purpose:** Honest inventory of drift, remaining spec gaps, architectural constraints, security weaknesses, and redesign candidates — ordered by how likely they are to surprise an engineer today.
 
-**Confidence note:** verified against approved `agora-ping-specs/analysis/business-logic-v1.1.md`, customized `agora-ping-specs/development/git-guidelines.md` (`AP`), and pushed `main` branches across all 4 repos on 2026-11-22. Every item below was directly verified on disk. The code wins (see 16 #7).
+**Confidence note:** verified against approved `agora-ping-specs/analysis/business-logic-v1.1.md` (team `Apokbits`), customized `agora-ping-specs/development/git-guidelines.md` (`AP`), and pushed `main` branches across all 4 repos on 2026-12-20. Every item below was directly verified on disk. The code wins (see 16 #7).
 
 ---
 
 ## Gaps Ordered by Surprise Likelihood
-
-### #2 Remaining `<Team Name>` Placeholder in `business-logic-v1.1.md` (Minor Spec Gap — Verified)
-- **What:** `business-logic-v1.1.md` confirms the full MVP scope, stack (Kotlin, Next.js, TypeScript API, Supabase), `AP` short code, `AP1` QR contract, and numeric governance constants (`k >= 5`, `3` flags, `3` private hits, `30d`/`7d` retention), leaving only `<Team Name>` to confirm before external launch/disclosures.
-- **Why it surprises:** Regulatory/privacy disclosure pages on `agora-ping-web` need the real legal/team entity name before public launch.
 
 ### #3 Zero Application Code, Schemas, Tests, or CI Across `api`, `web`, and `android` (Bootstrap State — Verified)
 - **What:** All four repos have initial commits pushed to `origin/main` (`api` `6578b62`, `web` `c7121f4`, `android` `c0b6e4b`, `specs` `dc3507f`), but the three runtime repos contain only `AGENTS.md` — no Kotlin, Next.js, TypeScript API, Supabase migrations, bundled `v1.0` core trait deck JSON, tests, or CI workflows exist yet.
@@ -33,7 +29,7 @@
 | 1 | Author canonical `v1.0` core descriptor deck JSON (`CAS`, `SWP`, `TAR`, `YAM`, 10–15 traits/crop) and scaffold `api`, `web`, and `android` | Next implementation milestone |
 | 2 | Split `AGENTS.md` per repo with Kotlin / Next.js / TypeScript-API / Supabase build & test commands | As soon as each repo is scaffolded |
 | 3 | Add commit-msg / pre-commit hooks or GitHub Actions to enforce `scope: Summary`, no secrets, and no AI author | Before multiple contributors push to `main` |
-| 4 | Confirm `<Team Name>` in `business-logic-v1.1.md` and consider versioning workspace root `AGENTS.md` / `handoff.md` in `agora-ping-specs/` | Before external launch / onboarding |
+| 4 | Consider versioning workspace root `AGENTS.md` / `handoff.md` in `agora-ping-specs/` | Before external launch / onboarding |
 
 ---
 
@@ -44,3 +40,6 @@
 
 ### #5 Missing Environmental Scan (`agora-ping-specs/planning/sense-making.csv`)
 - **Superseded (2026-11-22):** Completed against `business-logic-v1.1.md` — 21 verified STEEPLE findings (3 per factor) saved to `agora-ping-specs/planning/sense-making.csv` and summarized in `agora-ping-specs/planning/sense-making.md` (see 04 #5).
+
+### #2 Remaining `<Team Name>` Placeholder in `business-logic-v1.1.md`
+- **Superseded (2026-12-20):** Confirmed team name **`Apokbits`** and 3-role student project team (`Project Manager`, `Lead Developer`, `Test Lead`) across `business-logic-v1.1.md`, `business-requirements.md`, `use-case-model.md`, `sense-making.md`, `feasibility-analysis.md`, and LT4 estimation specs.

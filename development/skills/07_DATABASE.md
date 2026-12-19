@@ -2,13 +2,13 @@
 
 **Purpose:** Data modeling rules, `*_uuid` identity strategy, privacy invariants, migration policy, and dangerous database operations for Supabase and Android offline storage.
 
-**Confidence note:** verified against `agora-ping-specs/design/db-schema/v1.0.0.sql`, forward migration `agora-ping-specs/design/db-schema/v1.0.1.sql`, `agora-ping-specs/design/db-design-choices.md`, and `agora-ping-specs/analysis/business-logic-v1.1.md` on 2026-11-22. Static SQL/trigger verification completed; live PostgreSQL test execution is pending because `psql`/`postgres`/`docker`/`supabase` are not installed locally (reproducible suite saved in `design/db-schema/tests/v1.0.1.test.sql`). The code wins (see 16 #7).
+**Confidence note:** verified against `agora-ping-specs/design/db-schema/v1.0.0.sql`, forward migrations `v1.0.1.sql` and `v1.0.2.sql`, `agora-ping-specs/design/db-design-choices.md`, `agora-ping-specs/analysis/business-logic-v1.1.md`, and `agora-ping-specs/analysis/business-requirements.md` on 2026-12-20. Static SQL/trigger verification completed; live PostgreSQL test execution is pending because `psql`/`postgres`/`docker`/`supabase` are not installed locally (reproducible suites saved in `design/db-schema/tests/v1.0.1.test.sql` and `v1.0.2.test.sql`). The code wins (see 16 #7).
 
 ---
 
 ## Current Status
 
-- **Backend database platform:** **Supabase PostgreSQL** — applied baseline `agora-ping-specs/design/db-schema/v1.0.0.sql` + hardening forward migration `agora-ping-specs/design/db-schema/v1.0.1.sql` (14 tables, 12 enums, 9 column-safe public views, published-deck/sync/moderation/retention triggers, base-table grant lockdown, bounded staging cleanup RPC, and MVP seed rows).
+- **Backend database platform:** **Supabase PostgreSQL** — applied baseline `agora-ping-specs/design/db-schema/v1.0.0.sql` + hardening forward migration `v1.0.1.sql` + institutional workspace/subscription migration `v1.0.2.sql` (16 tables, 16 enums, 9 column-safe public views, published-deck/sync/moderation/retention/workspace triggers, base-table grant lockdown, bounded staging cleanup RPC, and MVP seed rows).
 - **Offline client storage (`agora-ping-android`):** Local SQLite (same table/column names minus server `id` plus client-only `synchronized_at`, per `db-design-choices.md` §1, §6); Kotlin schema TBD.
 - **Schema file versioning (`db-design-choices.md` §9):**
   - Forward migrations (dev/AI adds/alters tables): bump patch (`v1.0.0` → `v1.0.1` → `v1.0.2`); never edit an applied baseline.
@@ -36,6 +36,8 @@ Every table carries server-only `id bigint GENERATED ALWAYS AS IDENTITY PRIMARY 
 | `sample_flag` | Peer flags on misclassified/malformed specimens | Live unique `(sample_uuid, flagged_by)` (max 1/user); blocks self-flag; trigger updates `flag_count`, auto-hides at threshold, and issues private `guideline_hit` |
 | `guideline_hit` | Strictly private moderation hits (`pending_review`/`confirmed`/`dismissed`) | RLS deny-by-default + revoked base-table grants; 3 confirmed hits set private account hold |
 | `privacy_disclosure` | Versioned Web portal disclosures/retention notices | RLS & public view require `effective_at <= now()` |
+| `institutional_workspace` | Institutional research workspaces & partner station onboarding (`v1.0.2`) | Admin-only RLS + revoked PostgREST grants; live unique `(organization_name, station_name)`; immutable `created_by`; active `zone_uuid` check |
+| `workspace_subscription` | Institutional SaaS subscription tiers & renewal status (`v1.0.2`) | Admin-only RLS + revoked PostgREST grants; max 1 open subscription (`trial`/`active`/`past_due`) per workspace; date order & live-workspace `FOR SHARE` guard |
 | `v_public_*` (6 views) | Safe public catalog views (`crop`, `zone`, `trait_deck`, `trait_descriptor`, `trait_option`, `privacy_disclosure`) | Omit `id`/`created_by`/`published_by`/`retired_by`; enforce full published parent chain |
 | `v_explorer_sample` & `v_explorer_sample_trait` | Public anonymized sample feed & trait-profile filter views | Require `staging_status = 'verified'`, non-expired, `opted_in`, `visible`/`restored`, published deck; omit `created_by` & moderation fields |
 | `v_regional_trait_summary` | Regional trait averages & modal research codes | Groups strictly by immutable `(trait_deck_uuid, deck_version, trait_descriptor_uuid, input_type, unit)`; enforces `k >= 5` per distinct contributing specimen with real non-null values |
