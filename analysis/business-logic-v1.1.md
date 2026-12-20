@@ -9,7 +9,8 @@
 
 ## 1. Project Details
 
-- **Company/Startup/Team Name:** `Apokbits` *(3-member student project team: Project Manager, Lead Developer, Test Lead)*
+- **Company/Startup/Team Name:** `Apokbits` *(Solo MVP founder: Gian Suico, BSCS, Visayas State University — Project Manager covering Lead Developer & Test Lead hats for MVP; dedicated Lead Developer & Test Lead planned post-pilot, matching the 1-founder lean model in `planning/feasibility-analysis.md`)*
+- **Team Contact:** `24-1-00321@vsu.edu.ph`
 - **Project Code Name:** `agora-ping`
 - **Project Short Code:** `AP` (tag prefixes: `WAP`, `BAP`, `AAP`, `SAP` in [git-guidelines.md](../development/git-guidelines.md))
 - **Short Description:** Offline-first sequential Android field wizard with QR specimen labeling for standardized root crop trait characterization, paired with a privacy-first Web/Android community data-sharing platform.
@@ -122,3 +123,4 @@ The v1.1 MVP is ready for `beta` QA when all seven checks pass:
 ## 10. Notes
 
 - **Changelog from v1.0:** Added bundled `v1.0` core trait deck for Day-1 offline installs, `session_uuid` & local draft edit/delete, `NA`/`null` skip encoding, `deck_version` export codebook + CSV formula-injection guard, versioned `AP1` QR payload + human-readable fallback + session PDF label sheets + graceful unknown-tag handling, owner `revision` idempotent upsert semantics, confirmed governance constants (`k >= 5`, `3` flags, `3` private hits, `30d`/`7d` retention, `AP` short code, TypeScript API), explicit Non-Goals, and MVP Readiness Criteria.
+- **Pitch & Feasibility Alignment (2026-12-20):** Documented solo MVP founder `Gian Suico` (BSCS, VSU; covering Project Manager, Lead Developer, and Test Lead for MVP with dedicated Lead Developer & Test Lead planned post-pilot), verified team contact (`24-1-00321@vsu.edu.ph`), official Philippine institutional TAM/SAM/SOM basis (`1,853` public institutions = `PHP 55.59M/yr` TAM; `211` SUCs/DA RFOs/provinces = `PHP 6.33M/yr` SAM; `25` modeled teams = `PHP 750K/yr` SaaS / `PHP 1.37M/yr` total SOM, citing CHED, DA, and PSA PSGC), and RA 12009 Sec. 34 Small Value Procurement fit (`PHP 55K/yr` Year-1 institutional SaaS + setup bundle vs. `PHP 2M` SVP ceiling) in sync with `planning/feasibility-analysis.md` and `planning/sense-making.md`.
