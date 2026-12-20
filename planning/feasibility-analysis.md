@@ -6,14 +6,14 @@ TEAM: Apokbits
 ## Items
 
 ```csv
-# Exploration (10% discount rate, PHP, Year 0-10): Conservative + Conventional Tech scores best (NPV -703,280;
-# early positive net cash flow in Year 3 before Year 4 full salary step-up), outperforming Conservative + Default
-# (NPV -1,814,757), Conservative + Accelerated Tech (NPV -1,622,520), Balanced (-4.98M to -3.72M), Growth-Oriented
-# (-7.07M to -5.72M), and Aggressive (deeper negative NPV due to fixed executive/ops payroll).
-# What-ifs (Conservative + Default): adoption 25% slower -> NPV -3,175,579; prices 20% lower -> NPV -2,903,415;
-# launch 1 year later -> NPV -2,905,215 (no positive net year); +1 Android Dev Y4-10 -> NPV -3,206,372;
-# leaner 1-founder Technical Lead team -> NPV +1,082,153 (payback Year 3).
-# Most critical assumption: founder headcount/Year 4 salary step-up, followed by institutional SaaS adoption rate.
+# Exploration (10% discount, PHP, Y0-10): Conservative + Conv. Tech scores best (NPV -703,280; early positive net cash
+# flow Y3 before Y4 full salaries), beating Default (-1,814,757), Accel. Tech (-1,622,520), Balanced (-4.98M to -3.72M),
+# Growth (-7.07M to -5.72M), and Aggressive. What-ifs (Default): adoption -25% -> -3,175,579; price -20% -> -2,903,415;
+# launch +1 yr -> -2,905,215; +1 Android Dev Y4-10 -> -3,206,372; 1-founder Tech Lead -> NPV +1,082,153 (payback Y3).
+# Critical driver: founder headcount/Y4 salary step-up, then SaaS adoption. Pricing (PHP 55K/yr Y1 SaaS+setup) fits
+# comfortably inside RA 12009 Sec. 34 Small Value Procurement (PHP 2M NGA/SUC cap); pilot LOIs planned with SUCs/VSU.
+# Market sizing @ PHP 30K/yr SaaS: TAM 1,853 PH public units (113 SUCs CHED + 16 DA RFOs + 1,724 LGUs PSA PSGC) = PHP
+# 55.59M/yr; SAM 211 (113 SUCs + 16 DA RFOs + 82 provinces) = PHP 6.33M/yr; SOM 25 teams (11.8% SAM) = PHP 750K/yr SaaS.
 Type,Category,Item,Description,Value per Year,From Year,Thru Year,Stable,Staff
 Inflow,Core Inflows,Subscription revenue,Institutional SaaS pilot: 4 SUCs/LGU teams x PHP 2500 a month,120000,1,2,No,
 Inflow,Core Inflows,Subscription revenue,Institutional SaaS regional: 12 SUCs/DA offices x PHP 2500 a month,360000,3,5,No,
