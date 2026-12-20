@@ -42,4 +42,4 @@
 - **Superseded (2026-11-22):** Completed against `business-logic-v1.1.md` — 21 verified STEEPLE findings (3 per factor) saved to `agora-ping-specs/planning/sense-making.csv` and summarized in `agora-ping-specs/planning/sense-making.md` (see 04 #5).
 
 ### #2 Remaining `<Team Name>` Placeholder in `business-logic-v1.1.md`
-- **Superseded (2026-12-20):** Confirmed team name **`Apokbits`** and 3-role student project team (`Project Manager`, `Lead Developer`, `Test Lead`) across `business-logic-v1.1.md`, `business-requirements.md`, `use-case-model.md`, `sense-making.md`, `feasibility-analysis.md`, and LT4 estimation specs.
+- **Superseded (2026-12-20):** Confirmed team name **`Apokbits`**, solo MVP founder **`Gian Suico`** (BSCS, VSU — Project Manager covering Lead Developer & Test Lead for MVP; dedicated Lead Developer & Test Lead planned post-pilot, matching the 1-founder lean model in `feasibility-analysis.md`), and contact `24-1-00321@vsu.edu.ph` in `business-logic-v1.1.md` and `pitch-deck-content.md`.
